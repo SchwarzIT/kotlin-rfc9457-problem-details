@@ -1,13 +1,11 @@
-import com.vanniktech.maven.publish.SonatypeHost.Companion.S01
-
-val ktorVersion: String by project
-val kotestVersion: String by project
+val ktorVersion = project.property("ktorVersion") as String
+val kotestVersion = project.property("kotestVersion") as String
 
 plugins {
-   kotlin("jvm") version "2.1.0"
-   id("org.jetbrains.kotlin.plugin.serialization") version "2.1.0"
+   kotlin("jvm") version "2.5.0"
+   id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
    id("jacoco")
-   id("com.vanniktech.maven.publish") version "0.30.0"
+   id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
 group = "io.github.schwarzit"
@@ -27,15 +25,12 @@ dependencies {
    testImplementation("io.kotest:kotest-assertions-core:$kotestVersion")
 }
 
-tasks.test {
-   useJUnitPlatform()
-}
 kotlin {
    jvmToolchain(21)
 }
 
 mavenPublishing {
-   publishToMavenCentral(S01)
+   publishToMavenCentral()
    coordinates(group.toString(), "kotlin-rfc9457-problem-details", version.toString())
    pom {
       name.set("Kotlin-RFC9457-Problem-Details")
