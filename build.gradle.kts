@@ -2,8 +2,8 @@ val ktorVersion = project.property("ktorVersion") as String
 val kotestVersion = project.property("kotestVersion") as String
 
 plugins {
-   kotlin("jvm") version "2.5.0"
-   id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
+   kotlin("jvm") version "2.4.21"
+   id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
    id("jacoco")
    id("com.vanniktech.maven.publish") version "0.37.0"
 }
